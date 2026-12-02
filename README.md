@@ -1,3 +1,60 @@
+# Mobility Aid Recognition – The Deadliners
+
+## Project Overview
+
+The project focuses on recognizing mobility aids in images using deep learning and investigating the model's performance and behaviour.
+
+### Phase I
+
+Phase I focused on fine-tuning a ResNet-18 model for binary mobility-aid classification and investigating its predictions, errors and robustness.
+
+Two different approaches were used:
+
+- **AI-Assisted Pair:** Experiments and investigations carried out with the support of Generative AI.
+- **Human-Only Pair:** Experiments and investigations carried out without Generative AI assistance.
+
+### Results and Structure
+
+The work from Phase I is organized into the following folders:
+
+- **`Phase1/AI-Pair/`** – Experiments, notebooks and findings from the AI-assisted approach.
+- **`Phase1/Human-Only-Pair/`** – Experiments, notebooks and findings from the human-only approach.
+- **`Phase1/Visualizations/`** – Main visualizations presenting important results and insights from both approaches.
+- **`Phase1/OVERVIEW.md`** – Overview of the Phase I experiments, methods and main findings from both approaches, with links to the corresponding notebooks, reports and visualizations.
+
+
+### Phase II – AI4Vis: What Did the Model Learn?
+
+Phase II focuses on understanding why the model behaves the way it does. Building on the findings from Phase I, we investigate which visual features influence the model's predictions and decisions.
+
+The investigation builds on three observations from Phase I:
+
+- **Changing Predictions:** Why does the model sometimes make different predictions for visually similar consecutive frames?
+- **Background Dependency:** Does the model rely on the mobility aid itself or on background elements and surrounding objects?
+- **Colour Dependency:** How do colour and brightness influence the model's learned representations and predictions?
+
+- **AI-Assisted Pair:** Uses Generative AI as an active part of the investigation.
+- **Human-Only Pair:** Conducts the investigation without Generative AI assistance.
+
+### Results and Structure
+
+The work from Phase II is organized into the following folders:
+
+- **`Phase2/AI-Pair/`** – Experiments, notebooks and findings from the AI-assisted approach.
+- **`Phase2/Human-Only-Pair/`** – Experiments, notebooks and findings from the human-only approach.
+- **`Phase2/Visualizations/`** – Main visualizations illustrating the model's learned features, representations and decision-making processes.
+- **`Phase2/OVERVIEW.md`** – Overview of the Phase II experiments, methods and main findings from both approaches, with links to the corresponding notebooks, reports and visualizations.
+
+## Environment Setup
+
+The required Python dependencies are listed in `environment.yml`.
+
+To create the Conda environment, run:
+
+    conda env create -f environment.yml
+
+
+
 ## Dataset Setup
 
 ### Dataset Source
@@ -137,58 +194,3 @@ test_dataset = MobilityAidDataset(test_df, transform=eval_transform)
 test_loader = DataLoader(test_dataset, batch_size=32, shuffle=False, num_workers=0)
 
 ```
-
-# AI-assisted analysis
-
-### Error Analysis
-
-The AI-assisted work for error analysis is documented in:
-
-`ai-interactions/02_phase1_error_analysis_k51822097.ipynb`
-
-The error analysis focused on understanding where the model makes mistakes and identifying possible patterns or factors that could explain them.
-
-
-### Robustness Analysis
-
-The AI-assisted work for model evaluation and robustness testing is
-documented in `ai-interactions/03_phase1_robustness_analysis_k12545103.md`.
-
-The robustness of the model was tested by using three different perturbations:
-
-- Increased brightness
-- Gaussian noise
-- Gaussian blur
-
-For each test image, the original version and also three perturbed versions were evaluated. The original images are the reference condition. 
-
-To reproduce the evaluation and robustness test, ensure that the
-following files and folders are available:
-
-- `data/test.csv`
-- `models/best_resnet18.pth`
-- `Images_RGB/`
-- `Annotations_RGB/`
-- `src/`
-
-Run the notebook cells from top to bottom. 
-
-# Mobility Aid Identification: Model Error Diagnosis & Robustness Evaluation
-
-## Team Information (Human Pair)
-- **Team Name:** The Deadliners
-
-
-## Human Pair Error Analysis & Diagnostics
-
-The human pair contribution focuses on detailed error diagnosis, spatial sensitivity testing, and chromatic channel dependence testing. All corresponding code, reports, and figures are located in the `Human_pair/` folder:
-
-- **`Human_pair/model_error_analysis_report.md`**: Comprehensive technical report detailing baseline error clustering, class imbalance deficit (Class 0 recall = 0.51), spatial masking analysis, and full-dataset color inversion results.
-- **`Human_pair/human_inference.ipynb`**: Experimental notebook implementing ROI bounding box cropping, dual-mode masking (Type 1 foreground & Type 2 background), and RGB color inversion ($I_{\text{inverted}} = 255 - I$).
-- **`Human_pair/Figures/`**: Generated confusion matrices, color inversion evaluation plots, and qualitative failure sample figures.
-- **`Phase1_midterm.pptx`**: 4-slide presentation summarizing error diagnosis, spatial/chromatic key findings, and Phase 2 data augmentation recommendations.
-
-### Summary of Human Pair Findings
-1. **Class Imbalance Deficit:** High top-line baseline accuracy ($95.39\%$) masks a critical minority class failure, where **Class 0 (No Aid)** recall is only $0.51$.
-2. **Spatial Context Dependency:** Background masking (Type 2) severely degraded performance, while foreground masking (Type 1) showed the model remained falsely confident in predicting mobility aids based on corridor background clutter alone.
-3. **Chromatic Prior Shortcut:** Inverting RGB color channels across all 1,952 test images caused top-line accuracy to collapse by $49.64\%$ down to $45.75\%$, proving heavy model reliance on color/brightness priors over structural geometry.

@@ -41,3 +41,8 @@ However, getting the remaining 20% right – making the implementation work exac
 Another important lesson was that exploring many directions does not necessarily mean gaining a deeper understanding. In future projects, we would try to use AI to explore initial ideas while making a more conscious effort to select a few promising directions and investigate them in greater depth.
 
 This is why we see GenAI primarily as a tool to accelerate the initial development and support our own ideas, rather than something that should take over the entire process. The key is to use the speed it provides without losing control, focus or understanding of the work.
+
+# AI Reflection – Phase II
+**AI-aided pair:**
+- Aldo Vincent – K12517527
+- Prajothis Prajothis – K12538726

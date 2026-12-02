@@ -1,0 +1,23 @@
+name: mobility-aid-recognition
+
+channels:
+  - pytorch
+  - conda-forge
+
+dependencies:
+  - python=3.10
+  - pytorch
+  - torchvision
+  - numpy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - pillow
+  - opencv
+  - pyyaml
+  - plotly
+  - ipywidgets
+  - anywidget
+  - jupyterlab
+  - ipykernel
