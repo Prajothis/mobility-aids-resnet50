@@ -94,6 +94,7 @@ def create_temporal_prediction_path(
     title: Optional[str] = None,
     image_size: tuple[int, int] = (420, 260),
     show: bool = True,
+    on_frame_selected = None
 ):
     """Create an interactive probability-over-time graph with frame inspection.
 
@@ -219,7 +220,7 @@ def create_temporal_prediction_path(
             display(widgets.HBox(panel_children))
 
     def on_point_click(trace, points, selector):
-        """Handle clicks while ignoring duplicate events."""
+        """Handle clicks and optionally trigger external explainability."""
 
         if not points.point_inds:
             return
@@ -244,8 +245,23 @@ def create_temporal_prediction_path(
         ].tolist()
 
         if matching_indices:
-            display_frame_and_neighbours(matching_indices[0])
+            image_index = matching_indices[0]
 
+            # Get selected frame and its neighbours.
+            selected_frame = path_data.iloc[image_index]
+
+            neighbouring_frames = path_data.iloc[
+                max(0, image_index - 1):
+                min(len(path_data), image_index + 2)
+            ].copy()
+
+            # Keep the original temporal display.
+            display_frame_and_neighbours(image_index)
+
+            # Trigger optional external callback.
+            if on_frame_selected is not None:
+                on_frame_selected(selected_frame, neighbouring_frames)
+                
     interactive_fig = go.FigureWidget(fig)
 
     for trace in interactive_fig.data:
