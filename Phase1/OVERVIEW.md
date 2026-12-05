@@ -25,7 +25,7 @@ The notebook contains the full experiments, additional visualizations and detail
 ### Robustness Analysis
 
 The AI-assisted work for model evaluation and robustness testing is
-documented in `AI-Pair/03_phase1_robustness_analysis_k12545103.md`.
+documented in `AI-Pair/03_phase1_robustness_analysis_k12545103.ipynb`.
 
 The robustness of the model was tested by using three different perturbations:
 
