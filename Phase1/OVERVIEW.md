@@ -35,6 +35,26 @@ The robustness of the model was tested by using three different perturbations:
 
 For each test image, the original version and also three perturbed versions were evaluated. The original images are the reference condition. 
 
+**Main Visualization**: The robustness visualizations investigate how the
+model's predictions change under the three perturbations. The main
+figure shows three consecutive frames of a single video sequence in all
+four conditions, together with the model's prediction for each one. It
+shows that a perturbation does not change an isolated prediction: within
+a sequence, neighbouring frames can change their prediction together.
+
+The visualizations are available in:
+
+Visualizations/RobustnessVisualizations_k12545103.ipynb
+
+| Figure | Shows |
+|---|---|
+| robustness_sequence_trio.png | Three consecutive frames in all four conditions |
+| robustness_accuracy_by_condition.png | Accuracy per perturbation |
+| robustness_error_types.png | False negatives and false positives per condition |
+| robustness_agreement_matrix.png | Agreement between the four conditions |
+| robustness_confidence_distribution.png | Confidence per condition |
+| robustness_individual_cases.png | Individual cases behind the error counts |
+
 To reproduce the evaluation and robustness test, ensure that the
 following files and folders are available:
 
