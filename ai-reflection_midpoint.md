@@ -73,6 +73,18 @@ We also discovered that the model was much more sensitive to colour changes than
 
 Another important challenge was interpreting the results correctly. A high overall accuracy could easily create the impression that the model was performing well, even though its performance on the minority class was significantly weaker.
 
+
+### Main Learnings for Human Pair
+
+One of our biggest learnings was that a model achieving high accuracy does not necessarily mean that it has learned the correct features. Our ResNet-18 model achieved 95.39% accuracy, but further investigation revealed that it relied heavily on background information and chromatic patterns rather than consistently recognising the actual mobility-aid objects.
+
+The colour inversion experiment was particularly important in demonstrating this. When we applied colour inversion to all 1,952 test images, accuracy dropped to 45.75%. Class 1 recall also decreased from 0.98 to 0.42, while Class 0 recall increased from 0.51 to 1.00. This showed us how strongly a change in colour distribution could influence the model's predictions.
+
+We also learned that different experiments reveal different weaknesses. Cropping helped correct a particular false positive, while background occlusion and central masking showed that the model could continue predicting Mobility Aid even when important visual information was removed. No single experiment was sufficient to explain the complete behaviour of the model. Looking at misclassified images helped us develop hypotheses, while testing colour inversion across the full dataset allowed us to measure whether the observed behaviour was systematic.
+
+
+
+
 ### Comparison of Working Approaches
 
 Comparing the human-only approach with the AI-aided approach revealed an interesting difference in how we investigated model robustness.
@@ -88,14 +100,6 @@ This difference revealed that testing general image robustness was not sufficien
 The human-only approach therefore provided a deeper diagnostic perspective, while the AI-aided approach offered a faster way to explore general robustness under different image conditions.
 
 Both approaches were useful, but they addressed different aspects of model evaluation.
-
-### Main Learnings for Human Pair
-
-One of our biggest learnings was that a model achieving high accuracy does not necessarily mean that it has learned the correct features. Our ResNet-18 model achieved 95.39% accuracy, but further investigation revealed that it relied heavily on background information and chromatic patterns rather than consistently recognising the actual mobility-aid objects.
-
-The colour inversion experiment was particularly important in demonstrating this. When we applied colour inversion to all 1,952 test images, accuracy dropped to 45.75%. Class 1 recall also decreased from 0.98 to 0.42, while Class 0 recall increased from 0.51 to 1.00. This showed us how strongly a change in colour distribution could influence the model's predictions.
-
-We also learned that different experiments reveal different weaknesses. Cropping helped correct a particular false positive, while background occlusion and central masking showed that the model could continue predicting Mobility Aid even when important visual information was removed. No single experiment was sufficient to explain the complete behaviour of the model. Looking at misclassified images helped us develop hypotheses, while testing colour inversion across the full dataset allowed us to measure whether the observed behaviour was systematic.
 
 For future , we would try to combine targeted visual investigations with larger-scale quantitative experiments earlier in the process. We would also pay more attention to class imbalance and class-specific metrics instead of relying primarily on overall accuracy.
 
