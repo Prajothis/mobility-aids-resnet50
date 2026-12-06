@@ -42,7 +42,6 @@ Another important lesson was that exploring many directions does not necessarily
 
 This is why we see GenAI primarily as a tool to accelerate the initial development and support our own ideas, rather than something that should take over the entire process. The key is to use the speed it provides without losing control, focus or understanding of the work.
 
-# AI Reflection – Phase I
 **Human-only-pair:**
 - Aldo Vincent – K12517527
 - Prajothis Prajothis – K12538726
@@ -104,3 +103,15 @@ Both approaches were useful, but they addressed different aspects of model evalu
 For future , we would try to combine targeted visual investigations with larger-scale quantitative experiments earlier in the process. We would also pay more attention to class imbalance and class-specific metrics instead of relying primarily on overall accuracy.
 
 Overall, the human-only approach taught us the importance of critical investigation and understanding model behaviour beyond its performance metrics. We realised that the real goal of error analysis is not just to identify how many predictions are wrong, but to understand why they are wrong and what this tells us about the features the model has learned.
+
+
+
+
+# AI Reflection – Phase II
+**Human-only-pair:**
+- Ingo Wietzke – K51822097
+- Gizem Altindag – K12545103
+
+**AI-aided pair:**
+- Aldo Vincent – K12517527
+- Prajothis Prajothis – K12538726
