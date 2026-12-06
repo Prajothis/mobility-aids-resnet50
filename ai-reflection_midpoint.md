@@ -47,10 +47,6 @@ This is why we see GenAI primarily as a tool to accelerate the initial developme
 - Aldo Vincent – K12517527
 - Prajothis Prajothis – K12538726
 
-- # AI Reflection – Phase I
-
-**Human pair**
-
 ### Benefits
 
 One of the biggest advantages of our human-only approach was that we could investigate the model's behaviour more systematically and focus on understanding why certain predictions were incorrect, rather than simply looking at the overall accuracy.
