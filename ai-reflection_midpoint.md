@@ -42,7 +42,65 @@ Another important lesson was that exploring many directions does not necessarily
 
 This is why we see GenAI primarily as a tool to accelerate the initial development and support our own ideas, rather than something that should take over the entire process. The key is to use the speed it provides without losing control, focus or understanding of the work.
 
-# AI Reflection – Phase II
-**AI-aided pair:**
+# AI Reflection – Phase I
+**Human-only-pair:**
 - Aldo Vincent – K12517527
 - Prajothis Prajothis – K12538726
+
+- # AI Reflection – Phase I
+
+**Human pair**
+
+### Benefits
+
+One of the biggest advantages of our human-only approach was that we could investigate the model's behaviour more systematically and focus on understanding why certain predictions were incorrect, rather than simply looking at the overall accuracy.
+
+We started by examining the misclassified images and the confusion matrix of our fine-tuned ResNet-18 model. Although the model achieved an overall accuracy of 95.39%, we discovered that it struggled considerably with Class 0 (No Mobility Aid), which had a recall of only 0.51. This showed us that overall accuracy alone did not provide a complete picture of the model's performance.
+
+By manually examining misclassified images, we could identify possible reasons for incorrect predictions and develop targeted experiments. For example, we tested whether removing background clutter through cropping could improve classification. In one of our experiments, cropping a misclassified image changed the prediction from Class 1 to the correct Class 0, with a confidence of 99.9%.
+
+Another important benefit was that we could investigate the model's dependence on different visual features through controlled experiments. We tested background occlusion, central region masking and colour inversion to understand whether the model was actually recognising mobility aids or relying on surrounding visual information.
+
+This approach helped us move beyond simply measuring performance and gain a deeper understanding of the model's decision-making behaviour.
+
+### Challenges and Limitations
+
+One of the main challenges was identifying the actual reasons behind incorrect predictions. Even when an image was misclassified, it was not immediately clear whether the problem was caused by background clutter, object appearance, colour distribution or other visual features.
+
+Designing suitable experiments also required considerable manual effort. For example, we had to select images, define cropping coordinates and create masking regions to investigate specific parts of the image. Small changes in these selections could influence the model's predictions.
+
+Another limitation was that some experiments were initially performed on individual misclassified images. Although these experiments provided useful insights, their results could not automatically be generalised to the entire dataset.
+
+For example, background occlusion did not correct the prediction in our selected sample. Similarly, masking the central region reduced the model's confidence in the Mobility Aid class, but the prediction remained unchanged. This demonstrated that removing certain visual information did not necessarily make the model more accurate.
+
+We also discovered that the model was much more sensitive to colour changes than we initially expected. However, identifying this behaviour required scaling our initial single-image colour inversion experiment to the complete test dataset of 1,952 images.
+
+Another important challenge was interpreting the results correctly. A high overall accuracy could easily create the impression that the model was performing well, even though its performance on the minority class was significantly weaker.
+
+### Comparison of Working Approaches
+
+Comparing the human-only approach with the AI-aided approach revealed an interesting difference in how we investigated model robustness.
+
+The AI-aided pair mainly focused on general image perturbations, including brightness increases, Gaussian noise and Gaussian blur. These experiments helped evaluate how well the model handled relatively common changes in image appearance.
+
+The human pair, on the other hand, focused more on understanding the underlying reasons for classification errors. We investigated spatial sensitivity through ROI cropping, foreground and background masking, and colour dependency through inversion experiments.
+
+An interesting finding was that the model maintained relatively high accuracy under the AI-aided perturbations, with accuracy remaining above 92%. However, when we applied colour inversion to the complete test dataset, accuracy dropped dramatically from 95.39% to 45.75%.
+
+This difference revealed that testing general image robustness was not sufficient to understand all the weaknesses of the model. The model could handle certain image modifications reasonably well while still depending heavily on specific colour distributions and background information.
+
+The human-only approach therefore provided a deeper diagnostic perspective, while the AI-aided approach offered a faster way to explore general robustness under different image conditions.
+
+Both approaches were useful, but they addressed different aspects of model evaluation.
+
+### Main Learnings for Human Pair
+
+One of our biggest learnings was that a model achieving high accuracy does not necessarily mean that it has learned the correct features. Our ResNet-18 model achieved 95.39% accuracy, but further investigation revealed that it relied heavily on background information and chromatic patterns rather than consistently recognising the actual mobility-aid objects.
+
+The colour inversion experiment was particularly important in demonstrating this. When we applied colour inversion to all 1,952 test images, accuracy dropped to 45.75%. Class 1 recall also decreased from 0.98 to 0.42, while Class 0 recall increased from 0.51 to 1.00. This showed us how strongly a change in colour distribution could influence the model's predictions.
+
+We also learned that different experiments reveal different weaknesses. Cropping helped correct a particular false positive, while background occlusion and central masking showed that the model could continue predicting Mobility Aid even when important visual information was removed. No single experiment was sufficient to explain the complete behaviour of the model. Looking at misclassified images helped us develop hypotheses, while testing colour inversion across the full dataset allowed us to measure whether the observed behaviour was systematic.
+
+For future , we would try to combine targeted visual investigations with larger-scale quantitative experiments earlier in the process. We would also pay more attention to class imbalance and class-specific metrics instead of relying primarily on overall accuracy.
+
+Overall, the human-only approach taught us the importance of critical investigation and understanding model behaviour beyond its performance metrics. We realised that the real goal of error analysis is not just to identify how many predictions are wrong, but to understand why they are wrong and what this tells us about the features the model has learned.
