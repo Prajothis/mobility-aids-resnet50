@@ -112,6 +112,28 @@ Overall, the human-only approach taught us the importance of critical investigat
 - Ingo Wietzke – K51822097
 - Gizem Altindag – K12545103
 
+### Benefits
+
+For the human-only part, the benefit lay elsewhere: without generated code, every step had to be understood before it could be used. We had the idea to connect GRAD-CAM with our Temporal Prediction Path from Phase I. Therefore we extended the existing visualization so that when selecting a point, we could see the corresponding image together with its previous and next frames, including their Grad-CAM heatmaps. On the other part, the choice of the four error groups, the decision to focus on brigthness rather than all three perturbations, and the interpretation of the neighbour fractions all had to be argued from the Phase I results, which made the analytical reasoning more deliberate.
+
+### Challenges and Limitations
+
+We qualitatively analysed Grad-CAM heatmaps for correct predictions, incorrect predictions and false negatives, including sequences of neighbouring frames. Across some examples, predictions sometimes changed between neighbouring frames. In some cases, a correctly classified frame was followed by an incorrect prediction with high confidence, and then by a correct one again.
+
+The heatmaps did not consistently focus on the person or the mobility aid. Strong activation often appeared around background elements such as walls, doors, handrails and floors. Even for correct predictions, the heatmaps sometimes highlighted both the mobility aid and the surrounding environment, which suggests that the model may use a combination of object-related and contextual information.
+
+In false-negative cases, where a mobility aid was present but the model predicted Class 0, the heatmaps sometimes highlighted background regions rather than the mobility aid. In some sequences, several consecutive false negatives occurred, with the model repeatedly making confident incorrect predictions.
+
+Taken together, these observations suggest that the model does not focus exclusively on the mobility aids, and that surrounding environmental information also appears to be associated with its predictions. This provides further insight into the background-dependency concerns identified in Phase I.
+
+However, Grad-CAM only shows regions associated with the class score and does not prove that these regions directly caused the predictions. We therefore cannot conclude exactly which visual features led to the prediction changes.
+
+
+### Main Learnings for Human Pair
+
+We learned that high accuracy does not tell the whole story. Predictions can vary accross similar frames. The context could influence decisions and visual appearance affects robustness. 
+
+
 **AI-aided pair:**
 - Aldo Vincent – K12517527
 - Prajothis Prajothis – K12538726
