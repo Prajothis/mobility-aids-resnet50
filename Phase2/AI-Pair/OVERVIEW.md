@@ -47,6 +47,8 @@ These include:
 - Predictions under hue-shifted conditions.
 - Original colour-condition predictions.
 
+  The CSV files contain prediction-level outputs that support the comparison and analysis of the different experimental conditions.
+
 ## 5. Execution
 
 To reproduce the analysis:
