@@ -137,3 +137,19 @@ We learned that high accuracy does not tell the whole story. Predictions can var
 **AI-aided pair:**
 - Aldo Vincent – K12517527
 - Prajothis Prajothis – K12538726
+
+## AI Pair – Benefits
+
+Using Generative AI during the Phase 2 analysis was helpful because it allowed us to explore different analytical directions and develop visualisations more efficiently. ChatGPT helped us brainstorm experiments, understand possible model dependencies, generate Python code and improve the presentation of results. For example, it supported the development of experiments involving peripheral context suppression, prediction confidence, object count, temporal prediction stability and colour transformations. This reduced the time needed to start implementing the analysis and allowed us to focus more on understanding the model's behaviour. It also helped us organise the notebook into clear sections with explanations and corresponding visualisations.
+
+## AI Pair – Challenges
+
+One of the main challenges was ensuring that the AI-generated code was correct and suitable for our dataset and project structure. Some suggested code required modifications to match the available file paths, dataset columns and trained model. We also needed to understand the generated code rather than simply copying and executing it. Another challenge was execution time, especially when evaluating images individually under different experimental conditions. Some experiments took longer to complete, and we had to check the outputs and debug issues before continuing. Interpreting the results was also challenging because a change in model accuracy does not always explain the reason behind a prediction change.
+
+## AI Pair – Limitations
+
+Although GenAI helped us develop the analysis, its suggestions were not always directly applicable and required human verification. The experiments also had limitations. For example, the peripheral context suppression experiment blurred the outer regions of an image while preserving the central region; it did not perform actual background removal or segmentation. The colour experiments tested grayscale, saturation and hue changes, but these transformations do not cover every possible real-world visual variation. In addition, the dataset contains an imbalance between the two classes, which can affect the interpretation of overall accuracy. The experiments were conducted on the existing test dataset, so the results should be treated as diagnostic analysis rather than proof of general performance under all conditions.
+
+## AI Pair – Main Learnings
+
+The main learning from this AI Pair work was that Generative AI can be a useful assistant for developing and improving data analysis, but it should not replace human understanding and decision-making. We learned how to use AI suggestions to design experiments, generate visualisation code and investigate different aspects of a trained model. We also learned the importance of checking generated code, verifying outputs and interpreting visualisations critically. The experiments helped us understand that model performance involves more than overall accuracy. Prediction confidence, object count, image context, temporal behaviour and colour transformations provide additional perspectives for analysing the model's behaviour. Overall, we learned that the most effective approach is to combine the speed and support of GenAI with human validation and critical thinking.
